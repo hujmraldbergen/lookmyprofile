@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Elif Sena | Profil</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #000000;
+            --card-bg: #121212;
+            --accent: #e91e63;
+            --text-main: #ffffff;
+            --text-dim: #a0a0a0;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg);
+            color: var(--text-main);
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        /* Profil Üst Alanı */
+        .profile-header {
+            width: 100%;
+            max-width: 500px;
+            text-align: center;
+            padding: 40px 20px;
+        }
+
+        .profile-pic {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            border: 3px solid var(--accent);
+            object-fit: cover;
+            margin-bottom: 15px;
+            box-shadow: 0 0 20px rgba(233, 30, 99, 0.3);
+        }
+
+        h1 { margin: 10px 0 5px 0; font-size: 24px; }
+        .bio { color: var(--text-dim); font-size: 14px; margin-bottom: 20px; }
+
+        /* Giriş Paneli */
+        .auth-card {
+            width: 90%;
+            max-width: 400px;
+            background: var(--card-bg);
+            padding: 25px;
+            border-radius: 20px;
+            border: 1px solid #222;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        input[type="email"] {
+            width: 100%;
+            padding: 12px;
+            margin: 15px 0;
+            background: #1a1a1a;
+            border: 1px solid #333;
+            border-radius: 10px;
+            color: white;
+            box-sizing: border-box;
+        }
+
+        .check-box {
+            font-size: 12px;
+            color: var(--text-dim);
+            margin-bottom: 20px;
+            display: block;
+        }
+
+        .btn-open {
+            width: 100%;
+            padding: 12px;
+            background: var(--accent);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .btn-open:hover { opacity: 0.9; transform: scale(1.02); }
+
+        /* Mesaj Kartları */
+        .grid {
+            width: 95%;
+            max-width: 800px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            padding-bottom: 50px;
+        }
+
+        .card {
+            background: var(--card-bg);
+            padding: 20px;
+            border-radius: 15px;
+            border-left: 4px solid var(--accent);
+            position: relative;
+        }
+
+        .card h3 { margin-top: 0; font-size: 16px; color: var(--accent); }
+        
+        .secret-text {
+            font-size: 14px;
+            line-height: 1.5;
+            filter: blur(8px); /* Başlangıçta bulanık */
+            transition: filter 1s ease;
+            user-select: none;
+        }
+
+        .revealed { filter: blur(0); user-select: auto; }
+        .hidden { display: none; }
+
+    </style>
+</head>
+<body>
+
+    <div class="profile-header">
+        <!-- Profil Resmi: Buradaki linki kendi resminle değiştirebilirsin -->
+        <img src="https://via.placeholder.com/150" alt="Elif Sena" class="profile-pic">
+        <h1>Elif Sena</h1>
+        <p class="bio">📍 İstanbul | Hayatı ve insanları keşfetmeyi seviyor.</p>
+    </div>
+
+    <!-- Giriş Formu -->
+    <div class="auth-card" id="loginBox">
+        <p style="font-size: 14px;">Özel mesajları okumak için doğrula</p>
+        <input type="email" id="email" placeholder="E-posta adresin">
+        <label class="check-box">
+            <input type="checkbox" id="netConfirm"> Kendi internetimle güvenli bağlanıyorum.
+        </label>
+        <button class="btn-open" onclick="unlock()">İçeriği Göster</button>
+    </div>
+
+    <!-- Mesajlar -->
+    <div class="grid">
+        <div class="card"><h3>01. Ailem</h3><p class="secret-text">Siz benim her şeyimsiniz, desteğiniz için minnettarım.</p></div>
+        <div class="card"><h3>02. En İyi Arkadaşım</h3><p class="secret-text">Tüm sırlarımı saklayan o özel insan, iyi ki varsın.</p></div>
+        <div class="card"><h3>03. Gelecek Planlarım</h3><p class="secret-text">Dünyayı gezmek ve yeni kültürler tanımak en büyük hayalim.</p></div>
+        <div class="card"><h3>04. Müzik Zevkim</h3><p class="secret-text">Gece geç saatlerde dinlediğim lo-fi şarkılar ruhumu dinlendiriyor.</p></div>
+        <div class="card"><h3>05. Favori Kahvem</h3><p class="secret-text">Bol köpüklü bir Türk kahvesine asla hayır diyemem.</p></div>
+        <div class="card"><h3>06. Okuduğum Kitaplar</h3><p class="secret-text">Psikolojik romanlar insanları anlamamı sağlıyor.</p></div>
+        <div class="card"><h3>07. Çocukluk Anılarım</h3><p class="secret-text">Sokakta akşama kadar oynadığımız o saf günleri özlüyorum.</p></div>
+        <div class="card"><h3>08. İlham Aldıklarım</h3><p class="secret-text">Güçlü duran ve hayallerinin peşinden giden kadınlar.</p></div>
+        <div class="card"><h3>09. Hafta Sonu Rutinim</h3><p class="secret-text">Uzun yürüyüşler ve yeni bir film keşfetmek.</p></div>
+        <div class="card"><h3>10. Buradan Mesaj</h3><p class="secret-text">Bunu okuyorsan, hayatımda bir izin var demektir. Teşekkürler!</p></div>
+    </div>
+
+    <script>
+        function unlock() {
+            const email = document.getElementById('email').value;
+            const check = document.getElementById('netConfirm').checked;
+
+            if(email.includes('@') && check) {
+                // Giriş kutusunu kaldır
+                document.getElementById('loginBox').classList.add('hidden');
+                
+                // Tüm metinlerin bulanıklığını kaldır
+                const texts = document.querySelectorAll('.secret-text');
+                texts.forEach(t => t.classList.add('revealed'));
+                
+                alert("Hoş geldin! Elif Sena'nın özel notları açıldı.");
+            } else {
+                alert("Lütfen geçerli bir e-posta girin ve onay kutusunu işaretleyin.");
+            }
+        }
+    </script>
+</body>
+</html>
